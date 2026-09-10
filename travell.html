@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+header {
+    background: #0b0e10;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #caf0f8;
+}
+
+.hero h2 {
+    font-size: 40px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #0077b6;
+    color: white;
+}
+
+.places {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    width: 250px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ccc;
+}
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>🌍 Travel Planner</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="places.html">Places</a>
+        <a href="plan.html">Plan Trip</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Explore the World</h2>
+    <p>Plan your perfect trip easily and enjoy your journey.</p>
+
+    <a href="plan.html">
+        <button>Plan My Trip</button>
+    </a>
+</section>
+
+<section>
+    <h2>Popular Destinations</h2>
+
+    <div class="places">
+        <div align="center" class="destination-search">
+    <input type="text" id="destinationSearch"
+           placeholder="🔍 Search destination...">
+
+    <button onclick="searchDestination()">Search</button>
+</div>
+
+        <div class="card" id="manali">
+
+            <h3>🏔️ Manali</h3>
+            <p>Beautiful mountains and peaceful nature.</p>
+        </div>
+
+        <div class="card" id="goa">
+            <h3>🏖️ Goa</h3>
+            <p>Beaches, fun and unforgettable experiences.</p>
+        </div>
+
+        <div class="card" id="kerala">
+            <h3>🌴 Kerala</h3>
+            <p>Explore nature, backwaters and culture.</p>
+        </div>
+    </div>
+    <script>
+
+function searchDestination() {
+
+    var search = document.getElementById("destinationSearch").value
+        .toLowerCase()
+        .trim();
+
+    if (search == "goa") {
+
+        document.getElementById("goa").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+    else if (search == "manali") {
+
+        document.getElementById("manali").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+    else if (search == "kerala") {
+
+        document.getElementById("kerala").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+    else {
+
+        alert("Destination not found. Try Goa, Manali or Kerala.");
+
+    }
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plan Your Trip</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    
+
+<header>
+    <h1>🌍 Plan Your Trip</h1>
+</header>
+
+<section>
+
+<form id="tripform" onsubmit="showSuccess(event)">
+
+    <label>Your Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Destination:</label><br>
+    <select name="destination">
+        <option>Goa</option>
+        <option>Manali</option>
+        <option>Kerala</option>
+        <option>Mysore</option>
+        <option>Bangalore</option>
+    </select><br><br>
+
+    <label>Travel Date:</label><br>
+    <input type="date" name="travel_date" required><br><br>
+
+    <label>Number of Days:</label><br>
+    <input type="number" name="days" min="1" required><br><br>
+
+    <label>Budget:</label><br>
+    <input type="number" name="budget" required><br><br>
+
+    <button type="submit">Save Trip</button>
+
+</form>
+<p id="successfully"></p>
+
+</section>
+<script>
+function showSuccess(event) {
+    event.preventDefault();
+
+    alert("✅ Trip saved successfully!");
+
+    document.getElementById("tripForm").reset();
+}
+</script>
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!--CREATE DATABASE travel_planner;
+
+USE travel_planner;
+
+CREATE TABLE trips (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    destination VARCHAR(100),
+    travel_date DATE,
+    days INT,
+    budget DECIMAL(10,2)
+);-->
+
+
+
+
+<!--<?php
+
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database = "travel_planner";
+
+$conn = new mysqli(
+    $servername,
+    $username,
+    $password,
+    $database
+);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+?>-->
+
+
+
+
+
+
+
+<!--<?php
+
+include "connect.php";
+
+$name = $_POST['name'];
+$destination = $_POST['destination'];
+$travel_date = $_POST['travel_date'];
+$days = $_POST['days'];
+$budget = $_POST['budget'];
+
+$sql = "INSERT INTO trips
+        (name, destination, travel_date, days, budget)
+        VALUES
+        ('$name', '$destination', '$travel_date', '$days', '$budget')";
+
+if ($conn->query($sql) === TRUE) {
+    echo "<h2>Trip saved successfully! 😊</h2>";
+    echo "<a href='../plan.html'>Plan Another Trip</a>";
+} else {
+    echo "Error: " . $conn->error;
+}
+
+$conn->close();
+
+?>-->
+
+
